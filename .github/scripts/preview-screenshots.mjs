@@ -95,7 +95,7 @@ try {
     assert.ok(await page.locator(".brand-graph-decoration").isVisible(), "the brand graph decoration should render behind the title");
     assert.equal(await page.locator(".brand-graph-bars rect").count(), 10, "the header should contain separate bars");
     assert.equal(await page.locator(".brand-graph-line").evaluate((element) => element.tagName.toLowerCase()), "polyline", "the header line must consist of straight segments");
-    assert.ok(await page.evaluate(async () => (await document.fonts.load('700 24px "Zen Kaku Gothic New"', "複垢データベース")).length > 0), "the heading font should load");
+    assert.ok(await page.evaluate(async () => (await document.fonts.load('700 24px "Zen Kaku Gothic New"', "Xアカウント統計")).length > 0), "the heading font should load");
     const titleBounds = await page.locator(".editorial-brand .brand-name").boundingBox();
     const toggleBounds = await themeButton.boundingBox();
     assert.ok(titleBounds && toggleBounds && titleBounds.x + titleBounds.width <= toggleBounds.x + 1, "site title should not overlap the theme control");
@@ -294,7 +294,7 @@ try {
     assert.equal(await page.locator("svg.data-chart [data-chart-mark-index][tabindex=\"0\"]").count(), 1, "the graph should have exactly one mark in the tab order");
     await page.keyboard.press("ArrowRight");
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-chart-mark-index")), "1", "arrow keys should move focus in draw order");
-    assert.ok(await page.locator(".chart-tooltip").isVisible(), "keyboard focus should show the graph value tooltip");
+    await page.locator(".chart-tooltip").waitFor({ state: "visible", timeout: 10000 });
     await page.getByRole("tab", { name: "推移" }).click();
     const firstPoint = page.locator("svg.data-chart circle.chart-point").first();
     assert.ok(await page.locator("svg.data-chart circle.chart-point").count() >= 2, "the trend fixture should contain multiple points");

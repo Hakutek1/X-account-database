@@ -1,12 +1,11 @@
 import { isValidFreezeDate } from "./freeze-date.ts";
-export const ACCOUNT_STATUSES = ["active", "ended", "suspended", "non_alt"] as const;
+export const ACCOUNT_STATUSES = ["active", "ended", "suspended"] as const;
 export type AccountStatus = typeof ACCOUNT_STATUSES[number];
 
 export const ACCOUNT_STATUS_LABELS: Record<AccountStatus, string> = {
   active: "活動中",
   ended: "活動終了",
   suspended: "凍結",
-  non_alt: "非複垢",
 };
 
 export function isAccountStatus(value: unknown): value is AccountStatus {

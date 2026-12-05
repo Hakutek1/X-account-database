@@ -97,7 +97,7 @@ try {
   await publicPage.route("**/api/history", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(history) }));
   await publicPage.route("**/api/site-version", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ version: 105, label: "Ver.1.05" }) }));
   await publicPage.goto(origin, { waitUntil: "networkidle" });
-  await publicPage.getByText("複垢データベース", { exact: true }).waitFor();
+  await publicPage.getByText("Xアカウント統計", { exact: true }).waitFor();
   const publicName = publicPage.locator(".results-table input[aria-label=\"private_fixtureの表示名\"]");
   await publicName.waitFor({ state: "visible" });
   assert.equal(await publicName.inputValue(), "保護されたアカウント", "public mode should render history without login");

@@ -25,7 +25,7 @@ test("the X account statistics dashboard contains the product UI", async () => {
     readFile(new URL("../lib/x-stats.ts", import.meta.url), "utf8"),
   ]);
   assert.doesNotMatch(html, developmentPreviewMeta);
-  assert.match(html, /複垢データベース/);
+  assert.match(html, /Xアカウント統計/);
   assert.doesNotMatch(html, /アカウントの現在地を/);
   assert.match(html, /input-card panel-card/);
   assert.match(html, /データを取得する/);
@@ -53,7 +53,7 @@ test("the X account statistics dashboard contains the product UI", async () => {
   assert.match(html, /StatusFilter/);
   assert.match(html, /statusFilter/);
   assert.match(html, /活動状態/);
-  assert.match(html, /非複垢/);
+  assert.doesNotMatch(html, /\u975e\u8907\u57a2/);
   assert.match(html, /availableHistoryDates/);
   assert.match(html, /visibleResultRows/);
   assert.match(html, /visibleTopDateRows/);
@@ -114,7 +114,7 @@ test("the X account statistics dashboard contains the product UI", async () => {
   assert.match(html, /Excelにデータを書き出す/);
   assert.match(html, /FRESH_WORKBOOK_SHEETS.length/);
   assert.doesNotMatch(html, /シートの新しい\.xlsxファイルをダウンロード/);
-  assert.match(html, /複垢データベース/);
+  assert.match(html, /Xアカウント統計/);
   assert.match(html, /type="color"/);
   assert.doesNotMatch(html, /showOpenFilePicker|requestPermission|createWritable|loadSourceWorkbook|saveSourceWorkbook|refreshSourceWorkbook/);
   assert.doesNotMatch(html, /Excel日次履歴を再読込/);
@@ -316,8 +316,8 @@ test("the X account statistics dashboard contains the product UI", async () => {
   assert.match(html, /metric\.endsWith\("Delta"\) && metric !== "followersCumulativeDelta"/);
   assert.match(html, /image\/png/);
   assert.match(html, /topMetricDownloadNames/);
-  assert.match(html, /複垢フォロワー数TOP15/);
-  assert.match(html, /複垢フォロワー\/ポスト数TOP15/);
+  assert.match(html, /フォロワー数TOP15/);
+  assert.match(html, /フォロワー\/ポスト数TOP15/);
   assert.match(html, /downloadDateKey\(selectedTopDate\)/);
   assert.match(html, /topAvailableDates/);
   assert.match(html, /topPreviousByAccount/);
@@ -340,7 +340,7 @@ test("the X account statistics dashboard contains the product UI", async () => {
   assert.match(html, /public-readonly-card/);
   assert.match(html, /cache: "no-store"/);
   assert.doesNotMatch(html, /Your site is taking shape|Building your site|react-loading-skeleton/);
-  assert.match(layout, /複垢データベース/);
+  assert.match(layout, /Xアカウント統計/);
   assert.match(siteVersionRoute, /SITE_VERSION_NUMBER/);
   assert.match(siteVersionRoute, /SITE_SOURCE_COMMIT/);
   assert.match(siteVersionRoute, /parseSiteSourceCommit/);

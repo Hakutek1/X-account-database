@@ -16,3 +16,7 @@ test("invalid and duplicate saved categories are ignored", () => {
   assert.deepEqual(normalizeStoredStatusFilter(["ended", "ended", "unknown"], 2), ["ended"]);
   assert.equal(normalizeStoredStatusFilter(null, 2), null);
 });
+
+test("legacy removed category remains visible as active", () => {
+  assert.deepEqual(normalizeStoredStatusFilter(["nonAlt"], 2), ["active"]);
+});
