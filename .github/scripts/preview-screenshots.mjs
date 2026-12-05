@@ -294,7 +294,7 @@ try {
     assert.equal(await page.locator("svg.data-chart [data-chart-mark-index][tabindex=\"0\"]").count(), 1, "the graph should have exactly one mark in the tab order");
     await page.keyboard.press("ArrowRight");
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-chart-mark-index")), "1", "arrow keys should move focus in draw order");
-    assert.ok(await page.locator(".chart-tooltip").isVisible(), "keyboard focus should show the graph value tooltip");
+    await page.locator(".chart-tooltip").waitFor({ state: "visible", timeout: 10000 });
     await page.getByRole("tab", { name: "推移" }).click();
     const firstPoint = page.locator("svg.data-chart circle.chart-point").first();
     assert.ok(await page.locator("svg.data-chart circle.chart-point").count() >= 2, "the trend fixture should contain multiple points");
