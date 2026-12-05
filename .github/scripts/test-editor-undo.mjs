@@ -40,7 +40,7 @@ try {
  await undo();assert.equal(await date.inputValue(),"");assert.equal(await status.inputValue(),"ended");
  await undo();assert.equal(await status.inputValue(),"active");
  await date.fill("2026-11-10");assert.equal(await status.inputValue(),"active");
- await status.selectOption("non_alt");assert.equal(await date.inputValue(),"2026-11-10");
+ await status.selectOption("suspended");assert.equal(await date.inputValue(),"2026-11-10");
  await undo();await undo();assert.equal(await date.inputValue(),"");
  await page.getByLabel("新しいアカウントID").fill("c");await page.getByLabel("新しいハンドル名").fill("gamma");await page.getByLabel("新しい表示名").fill("Gamma");await page.locator(".historical-account-add button").click();assert.equal(await cells.count(),9);await undo();assert.equal(await cells.count(),6);
  await page.locator(".historical-row-delete").first().click();assert.equal(await cells.count(),3);await undo();assert.deepEqual(await values(),baseline,"row removal restores values");

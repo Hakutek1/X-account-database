@@ -218,7 +218,7 @@ assert.equal(clearedAccount.status, "active", "changing to a non-frozen status m
 assert.equal(clearedAccount.freezeDate, null);
 
 // Verify lifecycle dates and status remain independent through real D1 saves.
-for (const lifecycleStatus of ["ended", "active", "non_alt", "suspended"]) {
+for (const lifecycleStatus of ["ended", "active", "suspended"]) {
   const current = await request("/api/admin/historical-data?metric=followers", { cookie });
   const lifecycleAccounts = current.body.accounts.map((item, index) => ({
     ...item, originalAccountId: item.accountId,
