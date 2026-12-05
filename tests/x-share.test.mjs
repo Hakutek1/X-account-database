@@ -4,14 +4,14 @@ import test from "node:test";
 import { buildXPostIntentUrl, buildXPostText, canOpenXPostComposer, resolveXPostComposerOutcome } from "../lib/x-share.ts";
 
 test("X post text contains the product hashtag and the current site root URL", () => {
-  assert.equal(buildXPostText("https://stats.example.test/results?date=2026-11-13"), "#複垢データベース\nhttps://stats.example.test/");
+  assert.equal(buildXPostText("https://stats.example.test/results?date=2026-11-13"), "#Xアカウント統計\nhttps://stats.example.test/");
 });
 
 test("X intent opens a composer with editable prefilled text", () => {
   const intent = new URL(buildXPostIntentUrl("https://stats.example.test/"));
   assert.equal(intent.origin, "https://x.com");
   assert.equal(intent.pathname, "/intent/post");
-  assert.equal(intent.searchParams.get("text"), "#複垢データベース\nhttps://stats.example.test/");
+  assert.equal(intent.searchParams.get("text"), "#Xアカウント統計\nhttps://stats.example.test/");
 });
 
 test("the X composer is offered only after a successful X image download", () => {

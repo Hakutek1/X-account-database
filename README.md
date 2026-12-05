@@ -1,4 +1,4 @@
-# X-account-database（複垢データベース）
+# X-account-database（Xアカウント統計）
 
 Xアカウントのフォロワー数・フォロー数・投稿数をfxTwitter経由で取得し、複数アカウントの比較、推移グラフ、過去データの管理、Excel出力を行うWebアプリです。取得は手動で行います。
 

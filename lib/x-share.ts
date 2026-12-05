@@ -2,7 +2,7 @@ export type ImageShareAction = "save" | "x";
 
 export function buildXPostText(siteUrl: string) {
   const siteOrigin = new URL(siteUrl).origin;
-  return `#複垢データベース\n${siteOrigin}/`;
+  return `#Xアカウント統計\n${siteOrigin}/`;
 }
 
 export function buildXPostIntentUrl(siteUrl: string) {

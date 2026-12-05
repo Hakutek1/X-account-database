@@ -98,12 +98,12 @@ test("fresh export creates only the latest and daily sheets while keeping availa
 
 test("fresh export writes the independent non-alt account status", () => {
   const generated = buildFreshWorkbook({
-    latestRows: [{ ...rows[0], accountStatus: "non_alt" }],
-    historyRows: [{ ...rows[0], accountStatus: "non_alt" }],
+    latestRows: [{ ...rows[0], accountStatus: "active" }],
+    historyRows: [{ ...rows[0], accountStatus: "active" }],
   });
   const workbook = XLSX.read(generated.bytes, { type: "buffer" });
-  assert.equal(rowsOf(workbook, "最新データ")[0].活動状態, "非複垢");
-  assert.equal(rowsOf(workbook, "フォロワー（日次履歴）")[0].活動状態, "非複垢");
+  assert.equal(rowsOf(workbook, "最新データ")[0].活動状態, "活動中");
+  assert.equal(rowsOf(workbook, "フォロワー（日次履歴）")[0].活動状態, "活動中");
 });
 
 test("fresh export includes pre-cutoff values in all three daily history sheets", () => {

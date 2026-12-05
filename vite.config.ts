@@ -66,10 +66,10 @@ const localFallbackConfig = {
 // Use per-Site metadata in Sites builds. For normal Workers deployments, let
 // the Cloudflare Vite plugin read the user's Wrangler file without overriding
 // its D1 ID. The placeholder is only for bare local builds and tests.
-const cloudflareConfig = sitesHostingConfig
-  ? { config: sitesBindingConfig(sitesHostingConfig) }
-  : hasUserWranglerConfig
-    ? {}
+const cloudflareConfig = hasUserWranglerConfig
+  ? {}
+  : sitesHostingConfig
+    ? { config: sitesBindingConfig(sitesHostingConfig) }
     : { config: localFallbackConfig };
 
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.

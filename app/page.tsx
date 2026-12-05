@@ -36,7 +36,7 @@ type DashboardTab = "results" | "chart" | "historical";
 type ResultsViewMode = "table" | "compact" | "top10";
 type TopMetric = "followers" | "followersDelta" | "following" | "followingDelta" | "posts" | "postsDelta" | "postsPerFollower";
 type ChartMetric = MetricKey | "followersDelta" | "followingDelta" | "postsDelta" | "postsPerFollower" | "followersCumulativeDelta";
-type StatusCategory = "active" | "ended" | "suspended" | "nonAlt";
+type StatusCategory = "active" | "ended" | "suspended";
 type Granularity = "day" | "week" | "month";
 type Theme = "light" | "dark";
 
@@ -113,13 +113,13 @@ const topMetricLabels: Record<TopMetric, string> = {
 };
 
 const topMetricDownloadNames: Record<TopMetric, string> = {
-  followers: "複垢フォロワー数TOP15",
-  followersDelta: "複垢フォロワー増減数TOP15",
-  following: "複垢フォロー数TOP15",
-  followingDelta: "複垢フォロー増減数TOP15",
-  posts: "複垢ポスト数TOP15",
-  postsDelta: "複垢ポスト増減数TOP15",
-  postsPerFollower: "複垢フォロワー/ポスト数TOP15",
+  followers: "フォロワー数TOP15",
+  followersDelta: "フォロワー増減数TOP15",
+  following: "フォロー数TOP15",
+  followingDelta: "フォロー増減数TOP15",
+  posts: "ポスト数TOP15",
+  postsDelta: "ポスト増減数TOP15",
+  postsPerFollower: "フォロワー/ポスト数TOP15",
 };
 
 const chartMetricLabels: Record<ChartMetric, string> = {
@@ -270,7 +270,6 @@ function accountStatusLabel(value: AccountStatus | undefined) {
 function statusCategory(value: AccountStatus | undefined): StatusCategory {
   if (value === "active") return "active";
   if (value === "suspended") return "suspended";
-  if (value === "non_alt") return "nonAlt";
   return "ended";
 }
 
@@ -283,7 +282,7 @@ function StatusFilter({ selected, onChange }: { selected: readonly StatusCategor
     const next = selected.includes(category) ? selected.filter((value) => value !== category) : [...selected, category];
     onChange(next);
   };
-  return <div className="status-filter" role="group" aria-label="活動状態で絞り込み"><span>活動状態</span>{(["active", "ended", "suspended", "nonAlt"] as StatusCategory[]).map((category) => <button key={category} type="button" className={selected.includes(category) ? "is-active" : ""} aria-pressed={selected.includes(category)} onClick={() => toggle(category)}>{category === "active" ? "活動中" : category === "ended" ? "活動終了" : category === "suspended" ? "凍結" : "非複垢"}</button>)}<button type="button" className={selected.length === 4 ? "is-active" : ""} aria-pressed={selected.length === 4} onClick={() => onChange(["active", "ended", "suspended", "nonAlt"])}>全て</button></div>;
+  return <div className="status-filter" role="group" aria-label="活動状態で絞り込み"><span>活動状態</span>{(["active", "ended", "suspended"] as StatusCategory[]).map((category) => <button key={category} type="button" className={selected.includes(category) ? "is-active" : ""} aria-pressed={selected.includes(category)} onClick={() => toggle(category)}>{category === "active" ? "活動中" : category === "ended" ? "活動終了" : "凍結"}</button>)}<button type="button" className={selected.length === 3 ? "is-active" : ""} aria-pressed={selected.length === 3} onClick={() => onChange(["active", "ended", "suspended"])}>全て</button></div>;
 }
 
 function ChartStatusFilter({ selected, onChange }: { selected: readonly AccountStatus[]; onChange: (next: AccountStatus[]) => void }) {
@@ -1801,7 +1800,7 @@ export default function Home() {
     const dates = new Set<string>();
     for (const row of chartHistoryRows) {
       const valueMetric = effectiveChartMetric === "followersCumulativeDelta" ? "followers" : effectiveChartMetric;
-      if (!matchesStatusFilter(row.account_status, ["active", "ended", "nonAlt"]) || chartMetricValue(row, valueMetric) === null) continue;
+      if (!matchesStatusFilter(row.account_status, ["active", "ended"]) || chartMetricValue(row, valueMetric) === null) continue;
       const parts = chartDateParts(row.fetched_at);
       if (parts) dates.add(`${parts.year}-${parts.month}-${parts.day}`);
     }
@@ -2190,7 +2189,7 @@ export default function Home() {
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = `複垢データベース${formatWorkbookFileDate()}.xlsx`;
+      anchor.download = `Xアカウント統計${formatWorkbookFileDate()}.xlsx`;
       anchor.click();
       URL.revokeObjectURL(url);
       setNotice({ tone: "success", message: `Excelに${FRESH_WORKBOOK_SHEETS.length}シートを書き出しました。D1日次履歴${historyRowsForExport.length ? `（${historyRowsForExport.length}件）` : ""}を確認済みです。` });
@@ -2238,7 +2237,7 @@ export default function Home() {
     <main className="site-shell">
       <header className="topbar editorial-topbar">
         <svg className="brand-graph-decoration" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g className="brand-graph-bars"><rect x="40" y="65" width="55" height="35" /><rect x="160" y="48" width="55" height="52" /><rect x="280" y="72" width="55" height="28" /><rect x="400" y="38" width="55" height="62" /><rect x="520" y="60" width="55" height="40" /><rect x="640" y="27" width="55" height="73" /><rect x="760" y="54" width="55" height="46" /><rect x="880" y="33" width="55" height="67" /><rect x="1000" y="46" width="55" height="54" /><rect x="1120" y="20" width="55" height="80" /></g><polyline className="brand-graph-line" points="0,76 110,58 230,69 350,32 470,50 590,21 710,42 830,17 950,36 1070,11 1200,25" /></svg>
-        <div className="brand editorial-brand"><div className="editorial-brand-copy"><p className="brand-name">複垢データベース</p><p className="brand-subtitle">FUKUAKA DATABASE</p></div></div>
+        <div className="brand editorial-brand"><div className="editorial-brand-copy"><p className="brand-name">Xアカウント統計</p><p className="brand-subtitle">X ACCOUNT STATS</p></div></div>
         <div className="topbar-meta editorial-topbar-meta"><button className="theme-toggle editorial-theme-toggle" type="button" onClick={toggleTheme} aria-pressed={theme === "dark"} aria-label={theme === "dark" ? "ライトモードに切り替え" : "ダークモードに切り替え"}><span className="theme-toggle-icon"><ThemeIcon mode={theme} /></span><span className="theme-toggle-label">{theme === "dark" ? "ライト" : "ダーク"}</span></button></div>
       </header>
 

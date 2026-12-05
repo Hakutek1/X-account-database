@@ -12,7 +12,7 @@ const accounts = [
   { handle: "alpha", displayName: "アルファ", accountStatus: "active" },
   { handle: "beta", displayName: "ベータ", accountStatus: "suspended" },
   { handle: "gamma", displayName: "Gamma", accountStatus: "ended" },
-  { handle: "delta", displayName: "Delta", accountStatus: "non_alt" },
+  { handle: "delta", displayName: "Delta", accountStatus: "active" },
 ];
 
 test("chart picker searches display names and handles by partial match", () => {
@@ -26,7 +26,7 @@ test("chart picker selected-only filter does not change the saved selection", ()
 
 test("chart picker groups retain the account-status order", () => {
   const groups = groupChartPickerAccounts(accounts);
-  assert.deepEqual(groups.map((group) => group.status), ["active", "ended", "suspended", "non_alt"]);
+  assert.deepEqual(groups.map((group) => group.status), ["active", "ended", "suspended"]);
   assert.deepEqual(groups[2].rows.map((row) => row.handle), ["beta"]);
 });
 
